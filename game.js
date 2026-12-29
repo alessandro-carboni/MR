@@ -227,15 +227,6 @@
     $('noSlot').classList.remove('evaded');
     if(no.parentNode!==$('noSlot')) $('noSlot').append(no);
   }
-  const excuses=[
-    'Il «No» ha schivato.<br>Già gioca meglio di me.',
-    'Dai, ho fatto un sito intero<br>per non scriverti «ehi, ci sei?»',
-    'Il «No» è in ricarica.<br>Tempo stimato: 84 anni.',
-    'Lo ammetto, il gioco è una scusa.<br>Mi piace la tua voce.',
-    'Se vuoi davvero scappare c’è la X.<br>Quella funziona, promesso.',
-    'Io posso curarti in partita.<br>Per la mia cotta temo sia tardi.'
-  ];
-  const reviews=['Controlla il mio curriculum','Vediamo se sei forte','Fammi vedere le stats','Ma sai almeno mirare?'];
   function dodge(e) {
     if(page!=='invite' || busy || shell.hidden || performance.now()<nextHit) return;
     if(e.type==='pointerenter' && (e.pointerType!=='mouse'||tries>=3||reduce.matches)) return;
@@ -252,14 +243,9 @@
     $('scene').classList.add('shocked');
     clearTimeout(surpriseTimer);
     surpriseTimer=setTimeout(()=>$('scene').classList.remove('shocked'),920);
-    const i=tries<=excuses.length?tries-1:3+(tries-4)%3;
-    $('line').innerHTML=excuses[i];
-    $('quip').textContent=pick(reviews.filter(item=>item!==$('quip').textContent));
-    tween($('line'),[{opacity:.15,transform:'translateY(5px)'},{opacity:1,transform:'none'}],205);
     burst({x:old.x+old.width/2,y:old.y+10},11,'stars');
     if(tries<3 && !reduce.matches) {
       $('noSlot').classList.add('evaded');
-      $('miss').textContent=tries===1?'MISS!':'MISS ×2';
       tween($('miss'),[{transform:'rotate(-14deg) scale(1.4)'},{transform:'rotate(-8deg) scale(1)'}],360,bounce);
       no.classList.add('flying');
       if(no.parentNode!==document.body) document.body.append(no);
