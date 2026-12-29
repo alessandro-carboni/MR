@@ -102,25 +102,17 @@ main {
 .kitty .normal-eyes { transform-origin:center 43%; animation:blink 4.65s steps(1) infinite }
 .p2 .kitty * { animation-delay:-1.3s }
 .kitty :is(.happy-eyes,.oops,.joy) {display:none}
-[data-page=done] .kitty :is(.normal-eyes,.mouth),.player.happy .kitty :is(.normal-eyes,.mouth),.shocked .kitty .mouth {display:none}
-[data-page=done] .kitty :is(.happy-eyes,.joy),.player.happy .kitty :is(.happy-eyes,.joy),.shocked .kitty .oops {display:inline}
+.player.happy .kitty :is(.normal-eyes,.mouth),.shocked .kitty .mouth {display:none}
+.player.happy .kitty :is(.happy-eyes,.joy),.shocked .kitty .oops {display:inline}
 .shocked .head {transform:translateY(-3%)}
 .shocked .normal-eyes {animation:none;transform:scale(1.05)}
 .shocked .kitty .paws {transform:translateY(4%);animation:none}
 .shocked .kitty .body {animation:none}
-[data-page=done] .p1 {transform:translateX(26%)}
-[data-page=done] .p2 {transform:translateX(-26%)}
-[data-page=done] .cat {animation:jump 1.5s cubic-bezier(.38,0,.62,1) infinite}
-[data-page=done] .p2 .cat {animation-delay:.19s}
-[data-page=scan] .player {animation:charge .17s steps(2) infinite}
-[data-page=scan] .p2 {animation-direction:reverse}
 #love {
   position:absolute; top:-1%; left:40%; width:20%; aspect-ratio:1; display:grid;
   place-items:center; transition:transform .5s cubic-bezier(.2,1.56,.36,1)
 }
 #love [data-icon] { width:76%; animation:beat 1.85s ease-in-out infinite; filter:drop-shadow(0 3px 0 #fbc0cf) }
-[data-page=done] #love {transform:translateY(-37%) scale(1.1)}
-[data-page=scan] #love [data-icon] {animation-duration:.42s}
 .glints { position:absolute; inset:10px 0 0; pointer-events:none; color:#ffbd44 }
 .glints i {width:17px; position:absolute; animation:shine 2.9s steps(4) infinite;filter:drop-shadow(0 2px #e78668)}
 .glints i:nth-child(1){left:5%;top:38%}
@@ -137,8 +129,6 @@ h1 { margin:9px 0 12px; font:normal clamp(31px,9vw,62px)/1.07 var(--ui); letter-
   min-height:2.9em; max-width:100%; text-wrap:balance; font-weight:500;
 }
 strong { color:var(--berry); font-weight:800 }
-[data-page=bet] h1 { font-size:clamp(29px,8.5vw,52px); margin-top:16px }
-[data-page=scan] h1 { font-size:clamp(29px,8.7vw,56px) }
 #actions {margin:25px auto 0;max-width:424px}
 .pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,24px)}
 .chunk {
@@ -162,34 +152,18 @@ strong { color:var(--berry); font-weight:800 }
 #noSlot.evaded { height:var(--control) }
 #noSlot.evaded::before { content:""; position:absolute; inset:1px; border:3px dashed #edbbcc; border-radius:7px }
 #no.locked { --base:#e4d8ef; --shade:#bca2d4 }
-#bet { gap:14px }
-#bet .chunk {font-size:clamp(20px,5.45vw,30px);gap:7px}
-#bet [data-icon] {width:1em}
-#bet [data-icon=ice] {width:.82em}
-#steam { max-width:330px; margin:auto }
-#steam [data-icon] {width:.62em}
 .foot {display:flex; justify-content:center; align-items:center;min-height:44px; margin-top:18px; font-size:15px; color:#67446e}
-#profile,#countdown {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none}
+#profile {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none}
 #profile [data-icon=stats] {width:18px}
 #profile [data-icon=arrow] {width:12px}
-#profile #quip,#countdown button {font-weight:650; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#c096b0}
-#countdown button {color:#982159; min-height:42px}
-#remaining::after {content:" ·"}
-#secs {font-variant-numeric:tabular-nums}
-#scan {height:var(--control); display:flex; align-items:center; gap:18px}
-.meter {background:#f5dcdf; border:var(--border) solid var(--ink); flex:1; height:35px; border-radius:5px; padding:3px; box-shadow:0 4px var(--ink)}
-#bar {width:100%; height:100%; transform:scaleX(0); transform-origin:0 50%;background:repeating-linear-gradient(90deg,transparent 0 13px,#fff8eb 13px 16px),linear-gradient(#ffacc8 0 23%,#fa6292 23% 75%,#ce326c 75%)}
-#percent { font:normal 28px/1 var(--ui); min-width:2.4em }
-#loading { font-weight:600 }
-.dots { display:inline-block; animation:ellipsis 1s steps(3,end) infinite }
+#profile #quip {font-weight:650; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#c096b0}
 #reopen {display:grid;place-items:center;gap:22px;color:white;font:normal 32px/1 var(--ui);text-shadow:0 3px 0 var(--ink),0 -2px 0 var(--ink),2px 0 var(--ink),-2px 0 var(--ink)}
 #reopen [data-icon] {width:116px;filter:drop-shadow(0 6px var(--ink));animation:float 3s ease-in-out infinite}
-noscript {background:var(--cream);position:fixed;bottom:0;left:0;right:0;text-align:center}
 @media (hover:hover) {
   .square:hover {background:#fff;transform:translateY(-1px)}
   .chunk:not(.flying):hover {filter:brightness(1.065); translate:0 -3px}
   .cat:hover .tail {animation-duration:.55s}
-  #profile:hover,#countdown button:hover {color:#ae1451}
+  #profile:hover {color:#ae1451}
   #profile:hover span:last-child {transform:translate(2px,-2px)}
 }
 .chunk:not(.flying):active {translate:0 4px; box-shadow:0 1px var(--ink),inset 0 4px var(--shade)}
@@ -201,9 +175,6 @@ noscript {background:var(--cream);position:fixed;bottom:0;left:0;right:0;text-al
 @keyframes shine {0%,100%{opacity:.42;transform:scale(.62)}45%{opacity:1;transform:scale(1.05)}70%{opacity:.9;transform:scale(.84)}}
 @keyframes beat {0%,100%,70%{transform:translateY(3%) scale(.96)}22%{transform:translateY(-9%) scale(1.11)}32%{transform:translateY(-6%) scale(.98)}45%{transform:translateY(-11%) scale(1.07)}}
 @keyframes float {0%,100%{transform:translateY(4%)}50%{transform:translateY(-7%)}}
-@keyframes jump {0%,45%,100%{transform:none}8%,34%{transform:scale(1.05,.95)}21%{transform:translateY(-12%) scale(.96,1.04)}}
-@keyframes charge {0%{transform:translateX(-1.6%)}100%{transform:translateX(1.6%)}}
-@keyframes ellipsis {0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 -20% 0 0)}}
 @media(max-width:720px) {
   :root {--border:3px;--pad:clamp(14px,5.6vw,30px);--control:58px}
   main {padding:max(80px,env(safe-area-inset-top)) 15px max(68px,env(safe-area-inset-bottom))}
@@ -219,8 +190,6 @@ noscript {background:var(--cream);position:fixed;bottom:0;left:0;right:0;text-al
   h1 {font-size:clamp(30px,10.45vw,58px); margin:9px 0 11px;text-shadow:0 3px #ffbfd2}
   #line {font-size:clamp(14px,3.84vw,18px)}
   #actions {margin-top:22px}
-  #bet {gap:10px}
-  #bet .chunk {gap:5px}
   .sheet {padding-bottom:12px}
   .chunk {gap:7px}
   #no.flying {width:84px;height:44px;font-size:23px}
@@ -231,7 +200,6 @@ noscript {background:var(--cream);position:fixed;bottom:0;left:0;right:0;text-al
   :root{--pad:12px;--control:52px}
   main{padding-left:11px;padding-right:11px}
   .titlebar {font-size:19px}
-  #bet .chunk {font-size:18px}
   #line {font-size:13px}
 }
 @media(max-height:675px) {
@@ -258,9 +226,9 @@ noscript {background:var(--cream);position:fixed;bottom:0;left:0;right:0;text-al
   #actions {margin-top:10px}
   #content {padding:0 10px}
   #line {font-size:14px}
-  h1,[data-page=bet] h1,[data-page=scan] h1{font-size:clamp(25px,4.7vw,36px);margin-top:10px}
+  h1{font-size:clamp(25px,4.7vw,36px);margin-top:10px}
   :root {--control:45px}
-  .chunk,#bet .chunk {font-size:21px}
+  .chunk {font-size:21px}
   .foot {margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce) {

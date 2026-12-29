@@ -13,12 +13,11 @@
   document.querySelectorAll('[data-icon]').forEach(e => e.innerHTML=icons[e.dataset.icon]);
   $('cat1').innerHTML=cat(false);
   $('cat2').innerHTML=cat(true);
-  const panel=$('window'), shell=$('shell'), no=$('no');
+  const shell=$('shell'), no=$('no');
   const cats=[$('cat1'),$('cat2')];
-  let page='invite', tries=0, prize='', busy=false;
-  let scanFrame=0, timer=0, pending=0, surpriseTimer=0, nextHit=0;
+  let tries=0, busy=false;
+  let surpriseTimer=0, nextHit=0;
   let sound=false, audio;
-  const intro=$('line').innerHTML;
 
   // Short, user-enabled arcade button effects.
   function blip(from,to,duration=.12,type='square') {
@@ -183,11 +182,6 @@
     const p=here($('love'));
     burst({x:p.x-100,y:p.y+70},50,'confetti');
     burst({x:p.x+100,y:p.y+70},50,'confetti');
-    [0,1,2].forEach(i=>{
-      const life=$('lives').children[i];
-      life.classList.remove('lost');
-      tween(life,[{transform:'scale(.7)'},{transform:'scale(1.5)'},{transform:'none'}],540,'ease-out',120*i);
-    });
   }
 
   // Small interactions on the illustration.
@@ -228,7 +222,7 @@
     if(no.parentNode!==$('noSlot')) $('noSlot').append(no);
   }
   function dodge(e) {
-    if(page!=='invite' || busy || shell.hidden || performance.now()<nextHit) return;
+    if(busy || shell.hidden || performance.now()<nextHit) return;
     if(e.type==='pointerenter' && (e.pointerType!=='mouse'||tries>=3||reduce.matches)) return;
     nextHit=performance.now()+360;
     const old=rect(no),keys=e.type==='click' && e.detail===0;
@@ -266,102 +260,23 @@
   no.addEventListener('click',dodge);
   addEventListener('scroll',()=>{if(no.classList.contains('flying')) placeNo()},{passive:true});
 
-  // The three scenes share the same window and retain keyboard focus.
-  function scene(next,title,line,caption) {
-    page=next; panel.dataset.page=next;
-    $('caption').textContent=caption;
-    $('question').textContent=title;
-    $('line').innerHTML=line;
-    for(const id of ['invite','bet','scan','done']) $(id).hidden=next!==id;
-    $('profile').hidden=next==='scan'||next==='done';
-    $('loading').hidden=next!=='scan';
-    $('countdown').hidden=next!=='done';
-    $('scene').classList.remove('shocked');
-    $('question').focus({preventScroll:true});
-    tween($('content'),[{opacity:.08,transform:'translateY(12px) scale(.96)'},{opacity:1,transform:'none'}],360,bounce);
-    tween(shell,[{transform:'scale(.97)'},{transform:'scale(1.018)'},{transform:'none'}],390);
-  }
+  // The anchor navigates immediately, even when animations are disabled.
   $('yes').addEventListener('click',()=>{
-    if(busy||page!=='invite') return;
-    land();blip(280,1020,.23,'triangle');
-    $('quip').textContent=pick(['Fammi studiare l’avversario','Ma tu quanto sei forte?','Controllo le tue stats']);
-    scene('bet','Facciamo un patto?','Chi muore per primo offre…<br>Ho già preso il portafoglio.','Posta in gioco');
-    cats.forEach(pet);celebrate();
-  });
-  const checks=[
-    'Confronto le nostre skill…',
-    'Le mie non le trova.',
-    'Vabbè, uso il tuo sorriso.'
-  ];
-  function stake(choice) {
-    if(busy||page!=='bet')return;
-    prize=choice;
-    scene('scan','Calcolo intesa…',checks[0],'Test di compatibilità');
-    burst(here($('love')),10);
-    blip(160,840,.32,'triangle');
-    const start=performance.now();
-    let step=-1;
-    function frame(now) {
-      if(page!=='scan'||shell.hidden||busy)return;
-      const t=clamp((now-start)/3250,0,1),k=Math.min(2,Math.floor(t*3));
-      if(k!==step) {
-        step=k; $('line').textContent=checks[k];
-        tween($('line'),[{opacity:0},{opacity:1}],160);
-        if(k===1) {shake($('scan'));blip(270,78,.2)}
-        if(k===2) {cats.forEach(pet);blip(390,980,.19,'triangle')}
-      }
-      const amount=Math.round(t<.34?147*t:t<.65?50-(t-.34)*86:Math.min(100,23+(t-.65)*270));
-      $('bar').style.transform='scaleX('+amount/100+')';
-      $('bar').parentNode.setAttribute('aria-valuenow',String(amount));
-      $('percent').textContent=amount+'%';
-      if(t<1) scanFrame=requestAnimationFrame(frame);
-      else matched();
-    }
-    scanFrame=requestAnimationFrame(frame);
-  }
-  $('ice').addEventListener('click',()=>stake('gelato'));
-  $('pizza').addEventListener('click',()=>stake('pizza'));
-  function matched() {
-    const food=prize==='pizza'?'la pizza':'quel gelato';
-    scene('done','È un match!','Se mi vedi correre da solo contro sei nemici, è perché voglio offrirti <strong>'+food+'</strong>.','Duo trovato!');
+    blip(280,1020,.23,'triangle');
+    cats.forEach(pet);
     celebrate();
-    blip(210,1330,.38,'triangle');
-    $('cancel').hidden=false; $('remaining').hidden=false; $('again').hidden=true;
-    $('secs').textContent='10';
-    pending=10000;
-    let lastTick=performance.now();
-    clearInterval(timer);
-    timer=setInterval(()=>{
-      const now=performance.now();
-      if(!document.hidden) pending-=Math.min(250,now-lastTick);
-      lastTick=now;
-      $('secs').textContent=String(Math.max(0,Math.ceil(pending/1000)));
-      if(pending<=0 && !document.hidden && page==='done') {
-        stopCountdown();
-        location.assign($('steam').href);
-      }
-    },100);
-  }
-  function stopCountdown() {
-    clearInterval(timer);timer=0;
-    $('cancel').hidden=true;$('remaining').hidden=true;$('again').hidden=false;
-  }
-  $('cancel').addEventListener('click',()=>{
-    stopCountdown(); $('again').focus({preventScroll:true});blip(390,220);
   });
-  $('steam').addEventListener('click',stopCountdown);
   $('profile').addEventListener('click',()=>{blip(390,680);burst(here($('profile')),7,'stars')});
   function reset() {
-    cancelAnimationFrame(scanFrame);stopCountdown();clearTimeout(surpriseTimer);
-    tries=0;nextHit=0;prize='';land();
+    clearTimeout(surpriseTimer);
+    tries=0;nextHit=0;land();
     [...$('lives').children].forEach(h=>h.classList.remove('lost'));
-    $('quip').textContent='Ma almeno sei forte?';
-    scene('invite','Giochi con me?',intro,'Invito di gioco');
+    $('scene').classList.remove('shocked');
+    $('question').focus({preventScroll:true});
   }
-  $('again').addEventListener('click',()=>{reset();blip(220,520)});
   function closeInvite() {
     if(shell.hidden||busy)return;
-    busy=true;stopCountdown();cancelAnimationFrame(scanFrame);land();
+    busy=true;land();
     blip(360,96,.23,'triangle');
     const ending=tween(shell,[{transform:'scale(1)',opacity:1},{transform:'scale(1,.05)',opacity:1,offset:.55},{transform:'scale(.08,.02)',opacity:0}],310,'ease-in');
     function hide() {
@@ -377,7 +292,6 @@
     $('reopen').hidden=true;shell.hidden=false;reset();unseal();blip(320,670,.18);
   });
   addEventListener('resize',fit,{passive:true});
-  addEventListener('pagehide',stopCountdown);
   document.addEventListener('visibilitychange',motion);
   if(reduce.addEventListener)reduce.addEventListener('change',motion);
   fit();motion();unseal();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#583a90">
-  <meta name="description" content="Una partita, due cuffie e una piccola scommessa.">
+  <meta name="description" content="Una partita a Marvel Rivals. Così ho una scusa per sentirti.">
   <meta property="og:title" content="Hai ricevuto un invito 💌">
   <meta property="og:description" content="Mi serviva una scusa per chiedertelo.">
   <meta property="og:type" content="website">
@@ -14,9 +14,9 @@
   <link rel="icon" href="assets/cuore.svg" type="image/svg+xml">
   <link rel="preload" href="assets/duo.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/tramonto.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="sprites.js"></script>
-  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="sprites.js?v=2"></script>
+  <script defer src="game.js?v=2"></script>
 </head>
 <body>
   <div id="dusk" aria-hidden="true"></div>
@@ -29,7 +29,7 @@
   </div>
   <main>
     <div class="shell" id="shell">
-      <section id="window" aria-labelledby="question" data-page="invite">
+      <section id="window" aria-labelledby="question">
         <header class="titlebar">
           <span data-icon="mail" aria-hidden="true"></span>
           <span id="caption">Invito di gioco</span>
@@ -49,40 +49,21 @@
             </div>
           </div>
           <div id="content">
-            <div id="dialogue" aria-live="polite" aria-atomic="true">
+            <div id="dialogue">
               <h1 id="question" tabindex="-1">Giochi con me?</h1>
               <p id="line">Una partita a <strong>Marvel Rivals</strong>.<br>Così ho una scusa per sentirti.</p>
             </div>
             <div id="actions">
               <div class="pair" id="invite">
-                <button class="chunk primary" type="button" id="yes"><span data-icon="heart"></span>Sì, dai!</button>
+                <a class="chunk primary" id="yes" href="https://store.steampowered.com/app/2767030/Marvel_Rivals/"><span data-icon="heart"></span>Sì, dai!</a>
                 <div id="noSlot">
                   <div id="miss" aria-hidden="true">MISS!</div>
                   <button class="chunk secondary" type="button" id="no"><span data-icon="lock" hidden></span>No</button>
                 </div>
               </div>
-              <div class="pair" id="bet" hidden>
-                <button type="button" class="chunk primary" id="ice"><span data-icon="ice"></span>Un gelato</button>
-                <button type="button" class="chunk secondary" id="pizza"><span data-icon="pizza"></span>La pizza</button>
-              </div>
-              <div id="scan" hidden>
-                <div class="meter" role="progressbar" aria-label="Intesa" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                  <div id="bar"></div>
-                </div>
-                <output id="percent" aria-live="off">0%</output>
-              </div>
-              <div id="done" hidden>
-                <a class="chunk primary" id="steam" href="https://store.steampowered.com/app/2767030/Marvel_Rivals/">Apri Steam <span data-icon="arrow"></span></a>
-              </div>
             </div>
             <div class="foot">
               <a id="profile" target="_blank" rel="noopener noreferrer" aria-label="Ma almeno sei forte? Guarda il mio profilo su Tracker in una nuova scheda" href="https://tracker.gg/marvel-rivals/profile/ign/SNDRspaccacul/overview?season=23"><span data-icon="stats"></span><span id="quip">Ma almeno sei forte?</span><span data-icon="arrow"></span></a>
-              <span id="loading" hidden>Ricerca del duo in corso<span class="dots">...</span></span>
-              <div id="countdown" hidden>
-                <span id="remaining">Apro Steam tra <b id="secs">10</b> s</span>
-                <button type="button" id="cancel">Annulla</button>
-                <button type="button" id="again" hidden>Rigioca</button>
-              </div>
             </div>
           </div>
         </div>
@@ -91,6 +72,5 @@
     <button id="reopen" type="button" hidden><span data-icon="mail"></span><span>Riapri l’invito</span></button>
   </main>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <noscript><p>Ti va una partita? <a href="https://store.steampowered.com/app/2767030/Marvel_Rivals/">Apri Marvel Rivals su Steam</a></p></noscript>
 </body>
 </html>
